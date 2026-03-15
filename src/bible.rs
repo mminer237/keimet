@@ -18,7 +18,12 @@ impl Bible {
 		};
 
 		/* Read bible info */
-		let info = fs::read_to_string(format!("./bibles/{}.yet", &bible.abbreviation)).unwrap();
+		let exe_dir = match std::env::current_exe() {
+			Ok(path) => path.parent().map(|p| p.to_path_buf()).unwrap_or_else(|| std::path::PathBuf::from(".")),
+			Err(_) => std::path::PathBuf::from("."),
+		};
+		let info_path = exe_dir.join("bibles").join(format!("{}.yet", &bible.abbreviation));
+		let info = fs::read_to_string(info_path).unwrap();
 		for line in info.lines() {
 			let parts = line.split("\t").collect::<Vec<&str>>();
 			/* If line starts with "info" */
