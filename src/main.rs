@@ -13,7 +13,7 @@ fn main() {
 
 	siv.borrow_mut().add_global_callback('q', |s| s.quit());
 
-    let bible = Rc::new(Bible::new("kjv".to_string()));
+    let bible = Rc::new(Bible::new("kjv-red".to_string()));
 
     siv.borrow_mut().add_layer(
         LinearLayout::horizontal()
@@ -43,7 +43,7 @@ fn main() {
                 rebuild_text_view(s, Rc::clone(&bible), &book_name, &chapter_number);
             });
         })(Rc::clone(&bible));
-        
+
         /* Add listener to verse selection */
         (|bible| {
 
@@ -59,7 +59,7 @@ fn build_selector(bible: Rc<Bible>) -> LinearLayout {
     book_view.set_autojump(true);
 
     let mut chapter_view = build_chapter_selector(Rc::clone(&bible), get_book_name(&book_view));
-    
+
     let mut verse_view = build_verse_selector(Rc::clone(&bible), &book_view, &chapter_view);
 
     let mut named_book_view = NamedView::new("book_view", book_view);
@@ -119,6 +119,7 @@ fn set_verses(view: &mut LinearLayout, bible: Rc<Bible>, book_name: &String, cha
     view.clear();
     let book_number = (&bible.books).into_iter().position(|x| x.name == *book_name).unwrap();
     bible.books[book_number].chapters[chapter_number].verses.iter().for_each(|x| {
-        view.add_child(TextView::new(format!("{} {}", x.number, x.text)));
+        let styled_text = cursive::utils::markup::ansi::parse(format!("{} {}", x.number, x.text));
+        view.add_child(TextView::new(styled_text));
     });
 }

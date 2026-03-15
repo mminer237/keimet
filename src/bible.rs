@@ -58,8 +58,16 @@ impl Bible {
 					text: (*parts[4]).to_string()
 						.replace("@@@^", "")
 						.replace("@@", "")
-						.replace("@9", r"\e[3m")
-						.replace("@7", r"\e[0m")
+						.replace("@0", "")        // Reset indentation
+						.replace("@1", "")        // First indentation
+						.replace("@2", "")        // Second indentation
+						.replace("@3", "")        // Third indentation
+						.replace("@4", "")        // Fourth indentation
+						.replace("@6", "[0;31m") // Start the words of Jesus
+						.replace("@5", "[0;30m") // End the words of Jesus
+						.replace("@9", "[3m")    // Start italics
+						.replace("@7", "[23m")   // End italics
+						.replace("@8", "")        // Line break
 				});
 			}
 		}
