@@ -105,10 +105,10 @@ fn rebuild_verse_selector<'a>(siv: &mut Cursive, bible: Rc<Bible>, book_name: &S
     verse_view.set_selection(0);
 }
 
-fn build_text_view(bible: Rc<Bible>, book_name: String, chapter_number: usize) -> ScrollView<NamedView<LinearLayout>> {
+fn build_text_view(bible: Rc<Bible>, book_name: String, chapter_number: usize) -> ResizedView<ScrollView<NamedView<LinearLayout>>> {
     let mut linear_layout = LinearLayout::vertical();
     set_verses(&mut linear_layout, bible, &book_name, chapter_number);
-    return ScrollView::new(NamedView::new("text_view", linear_layout));
+    return ResizedView::with_full_screen(ScrollView::new(NamedView::new("text_view", linear_layout)));
 }
 
 fn rebuild_text_view(siv: &mut Cursive, bible: Rc<Bible>, book_name: &String, chapter_number: &usize) {
