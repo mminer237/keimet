@@ -13,7 +13,7 @@ rust-i18n = "1.0.1"
 [dependencies.cursive]
 version = "0.20.0"
 default-features = false
-features = ["crossterm-backend", "ansi"]
+features = ["crossterm-backend", "ansi", "toml"]
 
 [build-dependencies]
 copy_to_output = "2.1.0"

@@ -12,6 +12,7 @@ fn main() {
 	let mut siv = Rc::new(RefCell::new(cursive::default()));
 
 	siv.borrow_mut().add_global_callback('q', |s| s.quit());
+	siv.borrow_mut().load_toml(include_str!("../assets/theme.toml")).unwrap();
 
     let bible = Rc::new(Bible::new("kjv-red".to_string()));
 
