@@ -7,13 +7,13 @@ build = "build.rs"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-crossterm = "0.25.0"
-rust-i18n = "1.0.1"
+rust-i18n = "4.2"
+copypasta = "0.10.2"
 
 [dependencies.cursive]
-version = "0.20.0"
+version = "0.21.1"
 default-features = false
 features = ["crossterm-backend", "ansi", "toml"]
 
 [build-dependencies]
-copy_to_output = "2.1.0"
+copy_to_output = "2.2.0"
