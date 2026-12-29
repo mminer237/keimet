@@ -4,7 +4,7 @@ use bible::Bible;
 use cursive::Cursive;
 use cursive::views::{LinearLayout, ListView, NamedView, OnEventView, SelectView, ScrollView, TextView, ResizedView};
 use cursive::event::{Event, EventResult, EventTrigger, Key, MouseEvent};
-use cursive::theme::{BaseColor, Color, ColorStyle, PaletteStyle};
+use cursive::theme::{BaseColor, Color, ColorStyle, PaletteStyle, StyleType};
 use cursive::direction::Direction;
 use cursive::view::{CannotFocus, View, ViewWrapper};
 use cursive::Printer;
@@ -131,12 +131,21 @@ impl ViewWrapper for Verse {
 	}
 
 	fn wrap_draw(&self, printer: &Printer) {
-		if printer.focused {
-			printer.with_style(PaletteStyle::Highlight, |p| self.view.draw(p));
-		} else if self.checked {
-			printer.with_style(ColorStyle::back(Color::Dark(BaseColor::Blue)), |p| self.view.draw(p));
-		} else {
-			self.view.draw(printer);
+		let style: StyleType = if printer.focused {
+			PaletteStyle::Highlight.into()
 		}
+		else if self.checked {
+			ColorStyle::back(Color::Dark(BaseColor::Blue)).into()
+		}
+		else {
+			self.view.draw(printer);
+			return;
+		};
+		printer.with_style(style, |p| {
+			for y in 0..p.size.y {
+				p.print_hline((0, y), p.size.x, " ");
+			}
+			self.view.draw(p);
+		});
 	}
 }
